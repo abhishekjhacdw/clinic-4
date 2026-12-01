@@ -1,0 +1,58 @@
+{
+  "environments": [
+    {
+      "id": "local-synthetic-preview",
+      "dataMode": "synthetic-only",
+      "requiresCredentials": false,
+      "requiresDatabase": false,
+      "requiresExternalServices": false,
+      "apiHealth": {
+        "method": "GET",
+        "path": "/api/health",
+        "expectedStatus": 200,
+        "expectedBody": {
+          "status": "ok"
+        }
+      },
+      "worker": {
+        "requiresApi": false,
+        "expectedStartupMessage": "Worker started; no durable jobs are registered.",
+        "expectedExitCode": 0
+      },
+      "patientRoutes": {
+        "booking": {
+          "path": "/",
+          "navigationLabel": "Book a visit",
+          "heading": "Book a visit"
+        },
+        "rescheduling": {
+          "path": "/reschedule",
+          "navigationLabel": "Reschedule",
+          "heading": "Reschedule a visit"
+        }
+      },
+      "initialTheme": "light"
+    }
+  ],
+  "viewports": [
+    {
+      "id": "narrow-screen",
+      "width": 320,
+      "height": 720
+    },
+    {
+      "id": "wide-screen",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "scenarios": {
+    "FAC-001": {
+      "environmentIds": ["local-synthetic-preview"]
+    },
+    "FAC-002": {
+      "environmentIds": ["local-synthetic-preview"],
+      "viewportIds": ["narrow-screen", "wide-screen"]
+    }
+  }
+}
